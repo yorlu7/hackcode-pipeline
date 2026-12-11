@@ -1,0 +1,46 @@
+# Pipeline de seguridad - Taller "Hackea tu propio código"
+# Plantilla para el alumno: completa las líneas marcadas con TODO.
+# Se ejecuta en local con act:  act -l   |   act -j sast   |   act
+#
+# Antes de usarla, copia este archivo, el .actrc y la carpeta reglas/
+# dentro de la app que vas a escanear (juice-shop o VAmPI).
+
+name: seguridad
+on: [push, workflow_dispatch]
+
+jobs:
+  secretos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gitleaks
+        uses: docker://zricethezav/gitleaks:v8.30.1
+        with:
+          # TODO: escanea los secretos ocultando sus valores (--redact).
+          #   Juice Shop (clonado sin historial): dir . --redact -v
+          #   VAmPI (historial completo):         git . --redact -v
+          args: TODO
+
+  sast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Semgrep
+        uses: docker://semgrep/semgrep:1.189.0
+        with:
+          # TODO: el mismo comando del Lab 1, con --error para que el job
+          # falle si encuentra algo. Usa las reglas de la carpeta reglas/.
+          args: TODO
+
+  sca:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trivy
+        uses: docker://aquasec/trivy:0.77.0
+        with:
+          # TODO: dependencias con vulnerabilidades HIGH o CRITICAL;
+          # --exit-code 1 hace fallar el job si encuentra alguna.
+          args: TODO
