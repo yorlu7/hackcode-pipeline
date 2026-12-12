@@ -2,11 +2,13 @@
 # Copia el pipeline y las reglas de Semgrep dentro de una app del taller.
 #
 # Uso:
-#   ./preparar.sh ~/taller/juice-shop javascript typescript   # Lab 2
-#   ./preparar.sh ~/taller/VAmPI python                       # Lab 3
+#   ./preparar.sh ~/workshop-hackcode/juice-shop javascript typescript   # Lab 2
+#   ./preparar.sh ~/workshop-hackcode/VAmPI python                       # Lab 3
 #
 # Solo copia los archivos .yaml de las reglas (no sus archivos de prueba),
 # para que Semgrep, Trivy y Gitleaks no analicen el codigo de ejemplo de las reglas.
+# By Jorge Jara (@JorLu.JarLin)
+
 set -euo pipefail
 
 if [ "$#" -lt 2 ]; then
@@ -16,7 +18,7 @@ fi
 
 DESTINO="$(cd "$1" && pwd)"; shift
 BASE="$(cd "$(dirname "$0")" && pwd)"
-REGLAS="${SEMGREP_RULES:-$HOME/taller/semgrep-rules}"
+REGLAS="${SEMGREP_RULES:-$HOME/workshop-hackcode/semgrep-rules}"
 
 [ -d "$REGLAS" ] || { echo "No encuentro las reglas en $REGLAS (git clone --depth 1 https://github.com/semgrep/semgrep-rules.git)" >&2; exit 1; }
 

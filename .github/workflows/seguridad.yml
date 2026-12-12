@@ -1,9 +1,9 @@
-# Pipeline de seguridad - Taller "Hackea tu propio código"
-# Plantilla para el alumno: completa las líneas marcadas con TODO.
-# Se ejecuta en local con act:  act -l   |   act -j sast   |   act
+# Taller "Hackea tu propio código" FIIS - Pipeline de seguridad
+# Ejecutar en local con act:  act -l   |   act -j sast   |   act
 #
-# Antes de usarla, copia este archivo, el .actrc y la carpeta reglas/
+# Antes de usarla, copia este archivo, el .actrc y la carpeta rules/
 # dentro de la app que vas a escanear (juice-shop o VAmPI).
+# By Jorge Jara (@JorLu.JarLin)
 
 name: seguridad
 on: [push, workflow_dispatch]

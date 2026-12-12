@@ -1,3 +1,4 @@
 -P ubuntu-latest=catthehacker/ubuntu:act-latest
 --pull=false
 --action-offline-mode
+-W .github/workflows/seguridad.yml
